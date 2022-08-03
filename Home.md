@@ -1,5 +1,6 @@
-use turtlebot3 with SLAM approach to create and save map
-a description# 
+# use turtlebot3 with SLAM approach to create and save map
+# a description
+ 
 
 We use turtlebot to simulate the movement of the reboot These are the steps to install it
 
