@@ -32,3 +32,35 @@ $ sudo apt install ros-noetic-dynamixel-sdk $ sudo apt install ros-noetic-turtle
 6. Press Ctrl+END or Alt+/ to move the cursor to the end of line. Modify the address of localhost in the ROS_MASTER_URI and ROS_HOSTNAME with the IP address acquired from the above terminal window .
 7.Source the bashrc with below command.
 8. $ source ~/.bashrc
+# Navigation
+
+# Run Navigation Nodes
+If roscore is not running on the Remote PC, run roscore.
+
+Skip this step if roscore is already running.
+
+$ roscore
+
+If the Bringup is not running on the TurtleBot3 SBC, launch the Bringup.Skip this step if you have launched bringup previously.
+
+Open a new terminal from Remote PC with( Ctrl + Alt + T) and connect to Raspberry Pi with its IP address.The default password is turtlebot.
+
+Please use the proper keyword among burger, waffle, waffle_pi for the TURTLEBOT3_MODEL parameter.
+
+$ ssh ubuntu@{IP_ADDRESS_OF_RASPBERRY_PI}
+
+$ export TURTLEBOT3_MODEL=${TB3_MODEL}
+
+$ roslaunch turtlebot3_bringup turtlebot3_robot.launch
+
+# Launch the Navigation.
+
+Please use the proper keyword among burger, waffle, waffle_pi for the TURTLEBOT3_MODEL parameter.
+
+$ export TURTLEBOT3_MODEL=burger
+
+$ roslaunch turtlebot3_navigation turtlebot3_navigation.launch map_file:=$HOME/map.yaml
+![image](https://user-images.githubusercontent.com/109149730/182677551-28899ba2-560b-4fe6-86dc-b2fafb8cfe0e.png)
+
+
+
